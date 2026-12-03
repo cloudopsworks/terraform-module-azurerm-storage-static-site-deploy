@@ -29,7 +29,7 @@ locals {
 }
 
 resource "azurerm_storage_account_static_website" "this" {
-  storage_account_id = var.settings.storage_account_id
+  storage_account_id = local.storage_account_id
   index_document     = var.settings.index_document
   error_404_document = var.settings.error_404_document
 
@@ -49,7 +49,7 @@ resource "azurerm_storage_blob" "asset" {
   for_each = local.files
 
   name                   = each.key
-  storage_account_name   = var.settings.storage_account_name
+  storage_account_name   = local.storage_account_name
   storage_container_name = "$web"
   type                   = "Block"
   source                 = "${var.artifact.static_dir}/${each.key}"

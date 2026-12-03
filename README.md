@@ -55,6 +55,8 @@ Instead pin to the release tag (e.g. `?ref=vX.Y.Z`) of one of our [latest releas
 
 Copy `inputs-AZURE-STATIC-ENV.yaml` into the environment's application configuration. The existing provider-specific Blueprint job selects this module and supplies `release_name`, `settings`, and the prepared `artifact`.
 
+Use `storage_account_name` and `resource_group` to look up the dedicated storage account. Alternatively use a full `storage_account_id`; with an ID the account name is derived automatically, and any explicit name must match.
+
 See [deployment details](docs/deployment.md) for prerequisites and ownership, and [example module inputs](.boilerplate/inputs.yaml) for a standalone Terragrunt unit.
 
 ## Quick Start
