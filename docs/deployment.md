@@ -10,6 +10,8 @@ The caller must stage absolute application artifact paths, configure the backend
 
 ## Prerequisites and ownership
 
+Use `storage_account_name` and `resource_group` to look up the dedicated storage account. Alternatively use a full `storage_account_id`; with an ID the account name is derived automatically, and any explicit name must match. Name lookup requires read access to ARM resource metadata in the selected group but does not list storage account keys.
+
 Static Website enables the native Azure Storage website and manages all files from the prepared directory as individual blobs in `$web`. Files removed from the build are removed on the next apply. The deployment principal needs permission for the account-level website configuration and the Blob data plane. Do not point at an existing `$web` with content you don't want this stack to own. Static assets on this endpoint are public; do not include secrets. A CDN, custom domain, or authenticated site belongs outside this module.
 
 ## Standalone Terragrunt

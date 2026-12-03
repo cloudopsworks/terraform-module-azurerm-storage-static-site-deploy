@@ -30,14 +30,21 @@ variable "artifact" {
 variable "settings" {
   description = "Dedicated, existing public static-website storage account. No shared $web account."
   type = object({
-    storage_account_name = string
-    storage_account_id   = string
+    resource_group       = optional(string)
+    storage_account_name = optional(string)
+    storage_account_id   = optional(string)
     index_document       = optional(string, "index.html")
     error_404_document   = optional(string)
     cache_control        = optional(string, "max-age=300")
   })
+
   validation {
-    condition     = endswith(lower(var.settings.storage_account_id), "/storageaccounts/${lower(var.settings.storage_account_name)}")
+    condition     = var.settings.storage_account_id == null ? (can(regex("^[a-z0-9]{3,24}$", var.settings.storage_account_name)) && try(trimspace(var.settings.resource_group) != "", false)) : can(regex("(?i)^/subscriptions/[^/]+/resourceGroups/[^/]+/providers/Microsoft[.]Storage/storageAccounts/[^/]+$", var.settings.storage_account_id))
+    error_message = "Set settings.storage_account_name and settings.resource_group, or a full settings.storage_account_id."
+  }
+
+  validation {
+    condition     = var.settings.storage_account_id == null || var.settings.storage_account_name == null ? true : endswith(lower(var.settings.storage_account_id), "/storageaccounts/${lower(var.settings.storage_account_name)}")
     error_message = "storage_account_id and storage_account_name must identify the same account."
   }
 }

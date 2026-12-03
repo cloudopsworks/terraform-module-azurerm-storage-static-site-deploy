@@ -4,7 +4,8 @@
 #
 # settings: # (Required)
   # storage_account_name: "examplesite"
-  # storage_account_id: "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/deploy-rg/providers/Microsoft.Storage/storageAccounts/examplesite"
+  # resource_group: "deploy-rg" # Required when looking up by name.
+  # storage_account_id: null # Alternative to looking up by name.
   # index_document: "index.html" # (Optional)
   # error_404_document: null # (Optional)
   # cache_control: "max-age=300" # (Optional)
